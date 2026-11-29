@@ -18,7 +18,7 @@ export type App = {
 export const site = {
   developer: 'Volkan Eles',
   email: 'hi@breles.com',
-  domain: 'legal.example.com', // TODO: the domain this site is hosted on
+  domain: 'bestaiagent.app',
   country: 'Türkiye',
 }
 
