@@ -45,8 +45,8 @@ export function udfToPdfTerms(app: App, site: Site): Section[] {
         <li>Conversion may not reproduce every detail of the original layout. Always check important documents against the original and through official channels.</li>
       </ul>
     </> },
-    { title: 'Free version and PRO subscription', body: <>
-      <p>The free version includes a limited number of conversions and adds a watermark to PDFs. A PRO subscription removes these limits.</p>
+    { title: 'PRO subscription', body: <>
+      <p>Opening, viewing and converting documents requires an active PRO subscription.</p>
       <ul>
         <li>Payment is charged to your Apple Account when you confirm the purchase.</li>
         <li>Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the period ends.</li>
