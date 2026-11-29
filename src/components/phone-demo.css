@@ -1,0 +1,230 @@
+/* All rules belong to the hero phone. Coordinates inside the phone are iOS
+   points on a 402 × 874 screen; the Phone scales them. */
+.pd {
+  & .ss-stage {
+    /* The page is the ground: no plate behind the phone */
+    --pd-ease: cubic-bezier(0.32, 0.72, 0, 1);
+    --pd-cell: #1c1c1e;
+    --pd-sep: #38383a;
+    --pd-label: #fff;
+    --pd-tile: #3a3a3c;
+    --pd-blue: #0a84ff;
+    overflow: hidden;
+    background: transparent;
+  }
+
+  /* Pinned at the top with a gutter, centered, runs off the bottom */
+  .pd-phone {
+    position: absolute;
+    top: 40px;
+    left: 50px;
+  }
+
+  & .ss-stage[data-layout='compact'] .pd-phone {
+    top: 24px;
+    left: 16px;
+  }
+
+  /* ---- Settings ---- */
+
+  .pd-settings {
+    position: absolute;
+    inset: 0;
+    background: #000;
+    padding: 104px 16px 0;
+    display: grid;
+    align-content: start;
+    gap: 28px;
+    /* Recedes by dimming only, so its text never hops */
+    transition: opacity 0.5s ease;
+  }
+
+  .pd-settings[data-back] {
+    opacity: 0.42;
+  }
+
+  .pd-title {
+    position: absolute;
+    top: 60px;
+    left: 20px;
+    font-size: 34px;
+    font-weight: 700;
+    line-height: 41px;
+    letter-spacing: -0.02em;
+    color: var(--pd-label);
+  }
+
+  .pd-group {
+    overflow: hidden;
+    border-radius: 26px;
+    background: var(--pd-cell);
+  }
+
+  .pd-profile {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 84px;
+    padding: 0 16px;
+  }
+
+  .pd-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: linear-gradient(160deg, #6c6c70, #3a3a3c);
+  }
+
+  .pd-profile__text {
+    display: grid;
+    gap: 9px;
+  }
+
+  .pd-row {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    height: 54px;
+    padding: 0 14px 0 16px;
+    transition: background-color 0.15s ease;
+  }
+
+  /* Hairline from the label, as iOS insets it past the icon */
+  .pd-row + .pd-row::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 60px;
+    height: 0.5px;
+    background: var(--pd-sep);
+  }
+
+  .pd-row[data-pressed] {
+    background: #2c2c2e;
+  }
+
+  .pd-tile {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--pd-tile);
+    color: #fff;
+  }
+
+  .pd-label {
+    font-size: 17px;
+    line-height: 22px;
+    letter-spacing: -0.01em;
+    color: var(--pd-label);
+  }
+
+  .pd-chev {
+    margin-left: auto;
+    color: #5a5a5e;
+  }
+
+  /* ---- The in-app browser ---- */
+
+  .pd-sheet {
+    position: absolute;
+    inset: 54px 0 0;
+    overflow: hidden;
+    border-radius: 38px 38px 0 0;
+    background: #000;
+    box-shadow: 0 -0.5px 0 rgba(255, 255, 255, 0.14);
+    transform: translateY(105%);
+    transition: transform 0.6s var(--pd-ease);
+    will-change: transform;
+  }
+
+  .pd-sheet[data-open] {
+    transform: translateY(0);
+  }
+
+  .pd-bar {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    height: 60px;
+    padding: 6px 20px 0;
+    border-bottom: 0.5px solid var(--pd-sep);
+    background: #0d0d0f;
+  }
+
+  .pd-done {
+    justify-self: start;
+    padding: 6px 0;
+    font-size: 17px;
+    font-weight: 600;
+    line-height: 22px;
+    color: var(--pd-blue);
+    transition: opacity 0.15s ease;
+  }
+
+  .pd-done[data-pressed] {
+    opacity: 0.4;
+  }
+
+  .pd-url {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 14px;
+    line-height: 18px;
+    color: #c7c7cc;
+  }
+
+  .pd-url .ss-icon {
+    color: #8e8e93;
+  }
+
+  /* The page itself, in the site's own type */
+  .pd-page {
+    display: grid;
+    justify-items: start;
+    gap: 14px;
+    padding: 30px 24px 0;
+  }
+
+  .pd-app {
+    font-size: 14px;
+    line-height: 18px;
+    color: #8b8f97;
+  }
+
+  .pd-h1 {
+    margin-top: -8px;
+    font-family: 'Newsreader Variable', Georgia, serif;
+    font-size: 36px;
+    font-weight: 400;
+    line-height: 40px;
+    letter-spacing: -0.015em;
+    color: #ececee;
+  }
+
+  .pd-rule {
+    justify-self: stretch;
+    height: 0.5px;
+    margin: 8px 0 6px;
+    background: rgba(255, 255, 255, 0.12);
+  }
+
+  .pd-h2 {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 24px;
+    color: #ececee;
+  }
+
+  .pd-lines {
+    justify-self: stretch;
+    display: grid;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+}
