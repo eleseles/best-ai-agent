@@ -43,9 +43,10 @@ export function memorialPhotoTerms(app: App, site: Site): Section[] {
       <li>Do not upload sexual, violent or unlawful content.</li>
     </ul> },
     { title: 'Premium subscription', body: <>
-      <p>Some features require a paid subscription (weekly, monthly or yearly).</p>
+      <p>Some features require Premium, available as a weekly or monthly subscription or as a one-time lifetime purchase.</p>
       <ul>
         <li>Payment is charged to your Apple Account when you confirm the purchase.</li>
+        <li>Lifetime is a one-time purchase and does not renew.</li>
         <li>Subscriptions renew automatically unless cancelled at least 24 hours before the end of the current period. Your account is charged for renewal within 24 hours before the period ends.</li>
         <li>Manage or cancel in Settings &gt; Apple Account &gt; Subscriptions. Refunds are handled by Apple.</li>
       </ul>
