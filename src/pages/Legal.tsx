@@ -1,11 +1,10 @@
-import { useEffect, useState, type ReactNode } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, NavLink, useParams } from 'react-router-dom'
-import { apps, site, type App } from '@/apps'
+import { apps, site, type App, type Section } from '@/apps'
 import { NotFound } from '@/App'
 import { AppIcon } from '@/components/AppIcon'
 import { cn } from '@/lib/utils'
 
-type Section = { title: string; body: ReactNode }
 
 function privacy(app: App): Section[] {
   return [
@@ -84,7 +83,12 @@ export default function Legal({ kind }: { kind: 'terms' | 'privacy' }) {
   const { slug } = useParams()
   const app = apps.find((a) => a.slug === slug)
   const title = kind === 'terms' ? 'Terms of Service' : 'Privacy Policy'
-  const sections = app ? (kind === 'terms' ? terms(app) : privacy(app)) : []
+  // An app can bring its own text (see apps.ts); otherwise the general template is used.
+  const sections = app
+    ? kind === 'terms'
+      ? (app.terms?.(app, site) ?? terms(app))
+      : (app.privacy?.(app, site) ?? privacy(app))
+    : []
   const ids = sections.map((s) => idOf(s.title))
   const active = useActiveSection(ids)
 
