@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { udfToPdfPrivacy, udfToPdfTerms } from '@/legal/udfToPdf'
+import { memorialPhotoPrivacy, memorialPhotoTerms } from '@/legal/memorialPhoto'
 
 export type Section = { title: string; body: ReactNode }
 export type Site = typeof site
@@ -23,6 +24,14 @@ export const site = {
 }
 
 export const apps: App[] = [
+  {
+    slug: 'memorial-photo',
+    name: 'AI Deceased Photo Generator',
+    effectiveDate: 'November 29, 2026',
+    icon: '/icons/memorial-photo.png',
+    terms: memorialPhotoTerms,
+    privacy: memorialPhotoPrivacy,
+  },
   {
     slug: 'udf-to-pdf',
     name: 'UDF to PDF Converter',
