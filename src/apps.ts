@@ -1,6 +1,10 @@
 import type { ReactNode } from 'react'
 import { udfToPdfPrivacy, udfToPdfTerms } from '@/legal/udfToPdf'
 import { memorialPhotoPrivacy, memorialPhotoTerms } from '@/legal/memorialPhoto'
+import { topAnswersPrivacy, topAnswersTerms } from '@/legal/topAnswers'
+import { flossBoxPrivacy, flossBoxTerms } from '@/legal/flossBox'
+import { sawPatternsPrivacy, sawPatternsTerms } from '@/legal/sawPatterns'
+import { calmBudgetPrivacy, calmBudgetTerms } from '@/legal/calmBudget'
 
 export type Section = { title: string; body: ReactNode }
 export type Site = typeof site
@@ -24,6 +28,37 @@ export const site = {
 }
 
 export const apps: App[] = [
+  {
+    slug: 'calm-budget',
+    name: 'Calm Budget',
+    effectiveDate: 'December 3, 2026',
+    icon: '/icons/calm-budget.png',
+    terms: calmBudgetTerms,
+    privacy: calmBudgetPrivacy,
+  },
+  {
+    slug: 'sawpatterns',
+    name: 'Intarsia & Scroll Saw Patterns',
+    effectiveDate: 'December 3, 2026',
+    icon: '/icons/sawpatterns.png',
+    terms: sawPatternsTerms,
+    privacy: sawPatternsPrivacy,
+  },
+  {
+    slug: 'flossbox',
+    name: 'FlossBox: Thread Color Chart',
+    effectiveDate: 'December 3, 2026',
+    icon: '/icons/flossbox.png',
+    terms: flossBoxTerms,
+    privacy: flossBoxPrivacy,
+  },
+  {
+    slug: 'top-answers',
+    name: 'Top Answers: Party Game',
+    effectiveDate: 'December 1, 2026',
+    terms: topAnswersTerms,
+    privacy: topAnswersPrivacy,
+  },
   {
     slug: 'memorial-photo',
     name: 'AI Deceased Photo Generator',
