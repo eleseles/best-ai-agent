@@ -2,7 +2,7 @@ import type { App, Section, Site } from '@/apps'
 
 // Text specific to Intarsia & Scroll Saw Patterns (iOS). Facts it relies on:
 // - Stash, lists and palettes are stored only on the device; no account, analytics, ads or tracking.
-// - Photos for "Create" are processed on the device and never uploaded.
+// - Quick trace runs on device; AI pattern sends the chosen photo to our server and fal.ai.
 // - Subscriptions / lifetime purchase are sold through Apple; status is managed with RevenueCat.
 
 const APPLE_EULA = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/'
@@ -15,9 +15,10 @@ export function sawPatternsPrivacy(app: App, site: Site): Section[] {
       <p>Your saved patterns, favorites and settings are stored <strong>only on your device</strong>. They are never sent to us or to any third party. Backup files are created only when you choose to, and you decide where to save them.</p>
     </> },
     { title: 'Photos and camera', body: <>
-      <p>When you create a pattern from a photo, the App asks for access to your camera or to a photo you pick. The photo is processed <strong>entirely on your device</strong>.</p>
+      <p>When you create a pattern from a photo, the App asks for access to your camera or to a photo you pick.</p>
       <ul>
-        <li>Photos are never uploaded or stored by the App.</li>
+        <li><strong>Quick trace</strong> processes the photo entirely on your device.</li>
+        <li><strong>AI pattern</strong> (Pro) sends the photo you choose to our server, which forwards it to our image-generation provider (fal.ai) to create the wood design and the line pattern. The photo and results are used only to make your pattern and are not used for advertising. We do not keep your photo after the pattern is created; the provider processes it under its own terms.</li>
         <li>You can turn camera or photo access off at any time in iOS Settings.</li>
       </ul>
     </> },
